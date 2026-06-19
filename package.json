@@ -1,0 +1,29 @@
+{
+  "name": "family-remit",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Telegram remittance coordination app (bot + Mini App + Admin Dashboard)",
+  "workspaces": [
+    "shared",
+    "server",
+    "miniapp",
+    "admin"
+  ],
+  "scripts": {
+    "build:shared": "npm run build --workspace shared",
+    "build:server": "npm run build --workspace server",
+    "build:miniapp": "npm run build --workspace miniapp",
+    "build:admin": "npm run build --workspace admin",
+    "build": "npm run build:shared && npm run build:server && npm run build:miniapp && npm run build:admin",
+    "dev:server": "npm run dev --workspace server",
+    "dev:miniapp": "npm run dev --workspace miniapp",
+    "dev:admin": "npm run dev --workspace admin",
+    "test": "npm run test --workspace server",
+    "prisma:generate": "npm run prisma:generate --workspace server",
+    "prisma:migrate": "npm run prisma:migrate --workspace server",
+    "prisma:seed": "npm run prisma:seed --workspace server"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
